@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4413
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.documentprocessingisco4413.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4413")
+  (:iri-base "https://itonami.cloud/ns/document-processing-isco-4413#")
+
+  (class :document-processing-isco-4413/DocumentBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/batchId)
+    (:required [:document-processing-isco-4413/batchId :document-processing-isco-4413/sourceOrganization :document-processing-isco-4413/documentCount :document-processing-isco-4413/submittedAt :document-processing-isco-4413/urgencyLevel :document-processing-isco-4413/robotId])
+    (:invariant "No FilingRecord may be created without a corresponding gate decision from the DocumentProcessingGovernor; high and safety-critical urgency l")
+    (:meaning "governance"))
+
+  (class :document-processing-isco-4413/ScanningRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/robotId)
+    (:required [:document-processing-isco-4413/robotId :document-processing-isco-4413/robotModel :document-processing-isco-4413/operationalStatus :document-processing-isco-4413/lastCalibration :document-processing-isco-4413/isSafetyCertified])
+    (:invariant "A ScanningRobot with isSafetyCertified=false may only process DocumentBatches with urgencyLevel='normal'; safety-critical batches are blocke")
+    (:meaning "safety"))
+
+  (class :document-processing-isco-4413/ProcessingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/actorId)
+    (:required [:document-processing-isco-4413/actorId :document-processing-isco-4413/actorRole :document-processing-isco-4413/proposedActionCount :document-processing-isco-4413/lastActiveAt :document-processing-isco-4413/isAuthorized])
+    (:invariant "A ProcessingActor with isAuthorized=false cannot propose actions to the DocumentProcessingGovernor; all proposals from unauthorized actors a")
+    (:meaning "authorization"))
+
+  (class :document-processing-isco-4413/DocumentProcessingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/governorId)
+    (:required [:document-processing-isco-4413/governorId :document-processing-isco-4413/governancePolicy :document-processing-isco-4413/gateDecisionCount :document-processing-isco-4413/lastDecisionAt :document-processing-isco-4413/requiresHumanSignoff :document-processing-isco-4413/actorId :document-processing-isco-4413/operatorId])
+    (:invariant "Every FilingRecord must have a non-null filedAt timestamp and a valid archiveLocation; records with ocrConfidenceScore below 0.85 require hu")
+    (:meaning "audit"))
+
+  (class :document-processing-isco-4413/FilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/filingId)
+    (:required [:document-processing-isco-4413/filingId :document-processing-isco-4413/archiveLocation :document-processing-isco-4413/filedAt :document-processing-isco-4413/ocrConfidenceScore :document-processing-isco-4413/isVerified :document-processing-isco-4413/batchId :document-processing-isco-4413/governorId])
+    (:invariant "A PracticeOperator must have iscoCode='4413' to be eligible for sign-off authority on document-processing actions within this practice.")
+    (:meaning "compliance"))
+
+  (class :document-processing-isco-4413/PracticeOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:document-processing-isco-4413/DomainGovernedArtifact])
+    (:primary-key :document-processing-isco-4413/operatorId)
+    (:required [:document-processing-isco-4413/operatorId :document-processing-isco-4413/operatorName :document-processing-isco-4413/iscoCode :document-processing-isco-4413/signoffCount :document-processing-isco-4413/lastSignoffAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The independent document-processing clerk who operates the practice, reviews governor decisions and signs off on safety-critical actions."))
+
+  (relation :document-processing-isco-4413/batchContainsDocument
+    (:from :document-processing-isco-4413/DocumentBatch)
+    (:to :document-processing-isco-4413/FilingRecord)
+    (:foreign-key :document-processing-isco-4413/batchId))
+
+  (relation :document-processing-isco-4413/robotProcessesBatch
+    (:from :document-processing-isco-4413/ScanningRobot)
+    (:to :document-processing-isco-4413/DocumentBatch)
+    (:foreign-key :document-processing-isco-4413/robotId))
+
+  (relation :document-processing-isco-4413/actorProposesToGovernor
+    (:from :document-processing-isco-4413/ProcessingActor)
+    (:to :document-processing-isco-4413/DocumentProcessingGovernor)
+    (:foreign-key :document-processing-isco-4413/actorId))
+
+  (relation :document-processing-isco-4413/governorGatesFiling
+    (:from :document-processing-isco-4413/DocumentProcessingGovernor)
+    (:to :document-processing-isco-4413/FilingRecord)
+    (:foreign-key :document-processing-isco-4413/governorId))
+
+  (relation :document-processing-isco-4413/operatorSignsOffGovernor
+    (:from :document-processing-isco-4413/PracticeOperator)
+    (:to :document-processing-isco-4413/DocumentProcessingGovernor)
+    (:foreign-key :document-processing-isco-4413/operatorId))
+
+  (action :document-processing-isco-4413/submit-document-batch
+    (:target :document-processing-isco-4413/DocumentBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new document batch for scanning and processing by the robot."))
+
+  (action :document-processing-isco-4413/gate-processing-action
+    (:target :document-processing-isco-4413/DocumentProcessingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a gate decision on an actor-proposed action; safety-critical actions require human sign-off."))
+
+  (action :document-processing-isco-4413/file-scanned-document
+    (:target :document-processing-isco-4413/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the physical filing of a scanned document into the archive by the robot."))
+
+  (action :document-processing-isco-4413/sign-off-safety-critical
+    (:target :document-processing-isco-4413/PracticeOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human sign-off by the practice operator on a safety-critical processing action."))
+
+  (action :document-processing-isco-4413/calibrate-scanning-robot
+    (:target :document-processing-isco-4413/ScanningRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a calibration cycle for the scanning robot and updates its calibration timestamp."))
+
+)
