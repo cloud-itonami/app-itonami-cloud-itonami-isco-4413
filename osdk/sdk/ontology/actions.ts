@@ -1,5 +1,3 @@
-export { calibrateScanningRobot } from './actions/calibrateScanningRobot.js';
-export { fileScannedDocument } from './actions/fileScannedDocument.js';
-export { gateProcessingAction } from './actions/gateProcessingAction.js';
-export { signOffSafetyCritical } from './actions/signOffSafetyCritical.js';
-export { submitDocumentBatch } from './actions/submitDocumentBatch.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
