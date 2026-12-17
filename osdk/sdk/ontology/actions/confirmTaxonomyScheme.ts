@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace gateProcessingAction {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,47 +47,41 @@ export namespace gateProcessingAction {
       nullable: false;
       type: 'string';
     };
-    gateDecisionCount: {
-      displayName: 'GateDecisionCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    governancePolicy: {
-      displayName: 'GovernancePolicy';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastDecisionAt: {
-      displayName: 'LastDecisionAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    operatorId: {
-      displayName: 'OperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requiresHumanSignoff: {
-      displayName: 'RequiresHumanSignoff';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +98,14 @@ export namespace gateProcessingAction {
   };
 
   /**
-   * Issues a gate decision on an actor-proposed action; safety-critical actions require human sign-off.
+   * Confirm ISCO-4413 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,19 +113,17 @@ export namespace gateProcessingAction {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateDecisionCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly governancePolicy: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastDecisionAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresHumanSignoff?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace gateProcessingAction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a gate decision on an actor-proposed action; safety-critical actions require human sign-off.
+     * Confirm ISCO-4413 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: gateProcessingAction.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<gateProcessingAction.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Issues a gate decision on an actor-proposed action; safety-critical actions require human sign-off.
+ * Confirm ISCO-4413 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} gateDecisionCount
- * @param {ActionParam.PrimitiveType<"string">} governancePolicy
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorId
- * @param {ActionParam.PrimitiveType<"timestamp">} lastDecisionAt
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHumanSignoff]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface gateProcessingAction extends ActionDefinition<gateProcessingAction.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'gateProcessingAction';
-    description: 'Issues a gate decision on an actor-proposed action; safety-critical actions require human sign-off.';
-    displayName: 'Gate Processing Action';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-4413 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      DocumentProcessingGovernor: {
+      Isco4413SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: gateProcessingAction.ParamsDefinition;
-    rid: 'ri.action.gate-processing-action';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'gate-processing-action';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: gateProcessingAction.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'gateProcessingAction';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'gate-processing-action';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const gateProcessingAction: gateProcessingAction = {
-  apiName: 'gateProcessingAction',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'gate-processing-action',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

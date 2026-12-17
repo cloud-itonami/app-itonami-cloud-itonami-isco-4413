@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DocumentBatch } from './DocumentBatch.js';
+import type { Isco4413ConceptNode } from './Isco4413ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ScanningRobot {
+export namespace Isco4413CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyCertified'
-    | 'lastCalibration'
-    | 'operationalStatus'
-    | 'robotId'
-    | 'robotModel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedBatches: DocumentBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4413ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace ScanningRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyCertified'
+     *   display name: 'MappingRelation'
      */
-    readonly isSafetyCertified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly robotModel: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace ScanningRobot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ScanningRobot, ScanningRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4413CrosswalkEdge, Isco4413CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScanningRobot.Props = keyof ScanningRobot.Props,
-  > = $Osdk.Instance<ScanningRobot, OPTIONS, K>;
+    K extends keyof Isco4413CrosswalkEdge.Props = keyof Isco4413CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4413CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScanningRobot.Props = keyof ScanningRobot.Props,
+    K extends keyof Isco4413CrosswalkEdge.Props = keyof Isco4413CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ScanningRobot extends $ObjectTypeDefinition {
+export interface Isco4413CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ScanningRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco4413CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ScanningRobot.ObjectSet;
-    props: ScanningRobot.Props;
-    linksType: ScanningRobot.Links;
-    strictProps: ScanningRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'ScanningRobot';
-    description: 'A physical document-scanning robot that performs page scanning, OCR staging and physical filing under governor-gated actor control.';
-    displayName: 'Scanning Robot';
+    objectSet: Isco4413CrosswalkEdge.ObjectSet;
+    props: Isco4413CrosswalkEdge.Props;
+    linksType: Isco4413CrosswalkEdge.Links;
+    strictProps: Isco4413CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4413CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4413 concepts to external registries.';
+    displayName: 'ISCO-4413 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,42 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedBatches: $ObjectMetadata.Link<DocumentBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4413ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyCertified'
+       *   display name: 'MappingRelation'
        */
-      isSafetyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'TargetSchemeCode'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ScanningRobot';
+    rid: 'ri.Isco4413CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ScanningRobot = {
+export const Isco4413CrosswalkEdge = {
   type: 'object',
-  apiName: 'ScanningRobot',
+  apiName: 'Isco4413CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ScanningRobot',
+    rid: 'ri.Isco4413CrosswalkEdge',
   },
-} satisfies ScanningRobot & { internalDoNotUseMetadata: { rid: string } } as ScanningRobot;
+} satisfies Isco4413CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4413CrosswalkEdge;

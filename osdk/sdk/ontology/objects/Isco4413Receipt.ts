@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DocumentProcessingGovernor } from './DocumentProcessingGovernor.js';
+import type { Isco4413SchemeEntry } from './Isco4413SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticeOperator {
+export namespace Isco4413Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'lastSignoffAt'
-    | 'operatorId'
-    | 'operatorName'
-    | 'signoffCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supervisedGovernors: DocumentProcessingGovernor.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4413SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace PracticeOperator {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSignoffAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastSignoffAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RootCid'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignoffCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly signoffCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace PracticeOperator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticeOperator, PracticeOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4413Receipt, Isco4413Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeOperator.Props = keyof PracticeOperator.Props,
-  > = $Osdk.Instance<PracticeOperator, OPTIONS, K>;
+    K extends keyof Isco4413Receipt.Props = keyof Isco4413Receipt.Props,
+  > = $Osdk.Instance<Isco4413Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeOperator.Props = keyof PracticeOperator.Props,
+    K extends keyof Isco4413Receipt.Props = keyof Isco4413Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticeOperator extends $ObjectTypeDefinition {
+export interface Isco4413Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticeOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isco4413Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticeOperator.ObjectSet;
-    props: PracticeOperator.Props;
-    linksType: PracticeOperator.Links;
-    strictProps: PracticeOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'PracticeOperator';
-    description: 'The independent document-processing clerk who operates the practice, reviews governor decisions and signs off on safety-critical actions.';
-    displayName: 'Practice Operator';
+    objectSet: Isco4413Receipt.ObjectSet;
+    props: Isco4413Receipt.Props;
+    linksType: Isco4413Receipt.Links;
+    strictProps: Isco4413Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4413Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4413.';
+    displayName: 'ISCO-4413 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface PracticeOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supervisedGovernors: $ObjectMetadata.Link<DocumentProcessingGovernor, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4413SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface PracticeOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSignoffAt'
+       *   display name: 'ReceiptId'
        */
-      lastSignoffAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RootCid'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignoffCount'
+       *   display name: 'SchemeEntryId'
        */
-      signoffCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface PracticeOperator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticeOperator';
+    rid: 'ri.Isco4413Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticeOperator = {
+export const Isco4413Receipt = {
   type: 'object',
-  apiName: 'PracticeOperator',
+  apiName: 'Isco4413Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticeOperator',
+    rid: 'ri.Isco4413Receipt',
   },
-} satisfies PracticeOperator & { internalDoNotUseMetadata: { rid: string } } as PracticeOperator;
+} satisfies Isco4413Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4413Receipt;
